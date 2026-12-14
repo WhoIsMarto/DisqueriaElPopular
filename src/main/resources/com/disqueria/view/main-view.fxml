@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.disqueria.controller.MainController">
+    <top>
+        <VBox styleClass="encabezado" spacing="2">
+            <padding>
+                <Insets top="14" right="24" bottom="14" left="24"/>
+            </padding>
+            <Label styleClass="titulo" text="Disquería El Popular"/>
+            <Label styleClass="subtitulo" text="Arriendo de lanzamientos musicales en vinilo, CD y formato digital"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="16" right="24" bottom="8" left="24"/>
+            </padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar"/>
+                <TextField fx:id="txtBuscar" HBox.hgrow="ALWAYS"
+                           promptText="Código, RUT, nombre o teléfono del cliente"/>
+                <Label fx:id="lblResumen" styleClass="resumen"/>
+            </HBox>
+            <TableView fx:id="tablaLanzamientos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="80"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110"/>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="170"/>
+                    <TableColumn fx:id="colArtista" text="Artista" prefWidth="140"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="170"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="210"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="95"/>
+                    <TableColumn fx:id="colCosto" text="Costo arriendo" prefWidth="125"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Nuevo lanzamiento" styleClass="boton-primario" onAction="#onNuevo"/>
+                <Button fx:id="btnEditar" text="Editar" styleClass="boton-secundario" onAction="#onEditar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" styleClass="boton-peligro" onAction="#onEliminar"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnDanio" text="Registrar daño" styleClass="boton-secundario"
+                        onAction="#onRegistrarDanio"/>
+                <Button fx:id="btnRevision" text="Ver revisión" styleClass="boton-secundario"
+                        onAction="#onVerRevision"/>
+            </HBox>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox styleClass="barra-mensaje">
+            <padding>
+                <Insets top="8" right="24" bottom="8" left="24"/>
+            </padding>
+            <Label fx:id="lblMensaje" wrapText="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>
