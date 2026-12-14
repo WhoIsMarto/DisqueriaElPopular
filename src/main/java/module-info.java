@@ -5,5 +5,6 @@ module com.disqueria {
     requires mysql.connector.j;
 
     opens com.disqueria.controller to javafx.fxml;
+    exports com.disqueria;
 
 }
