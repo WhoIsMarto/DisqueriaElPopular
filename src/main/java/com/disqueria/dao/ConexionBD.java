@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public final class ConexionBD {
-    private static final String URL = "jdbc:mysql://localhost:3309/disqueria";
+    private static final String URL = "jdbc:mysql://localhost:3307/disqueria";
     private static final String USUARIO = "disqueria_app";
     private static final String CLAVE = "Disqueria2026";
 
