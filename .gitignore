@@ -1,0 +1,14 @@
+#Compilación y dependencias descargadas (no se entregan en el ZIP)
+target/
+out/
+
+#IntelliJ IDEA
+.idea/
+*.iml
+
+#Sistema operativo
+.DS_Store
+Thumbs.db
+
+#Logs
+*.log

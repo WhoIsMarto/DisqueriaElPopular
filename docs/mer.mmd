@@ -1,0 +1,38 @@
+erDiagram
+    CLIENTE ||--o{ LANZAMIENTO : "tiene asociados (1 a N)"
+    LANZAMIENTO ||--o| VINILO : "si es vinilo"
+    LANZAMIENTO ||--o| CD : "si es CD"
+    LANZAMIENTO ||--o| FORMATO_DIGITAL : "si es formato digital"
+
+    CLIENTE {
+        varchar rut PK "12345678-5"
+        varchar nombre_completo
+        char telefono "9 digitos"
+    }
+    LANZAMIENTO {
+        char codigo PK "no se modifica"
+        varchar tipo "Vinilo, CD, Formato digital"
+        varchar titulo
+        varchar artista
+        smallint anio_edicion "1950 a 2100"
+        int unidades "0 a 9999"
+        varchar estado "Disponible, Arrendado, En revision, Dado de baja"
+        varchar rut_cliente FK
+    }
+    VINILO {
+        char codigo PK, FK
+        smallint gramaje "120 a 200"
+        smallint velocidad_rpm "33, 45, 78"
+        varchar detalle_revision "puede ser nulo"
+    }
+    CD {
+        char codigo PK, FK
+        varchar tipo_estuche "Jewel Case, Digipack, Edicion especial"
+        tinyint cantidad_discos "1 a 4"
+        varchar detalle_revision "puede ser nulo"
+    }
+    FORMATO_DIGITAL {
+        char codigo PK, FK
+        varchar calidad_audio "MP3 320 kbps, FLAC, WAV"
+        tinyint dias_licencia "1 a 30"
+    }
